@@ -858,14 +858,23 @@ a.btn--primary.btn--lg[href*="wa.me"]:hover {
   position: relative;
   background: var(--bg-soft);
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* Reserve space before image loads (fixes lazy-load / old mobile aspect-ratio issues). */
+.car__media::before {
+  content: "";
+  display: block;
+  padding-top: 62.5%; /* 8:5 */
 }
 
 /* Consistent framing: normalized photos show the entire vehicle, not a crop. */
 .car__media img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 5;
+  height: 100%;
   object-fit: contain;
   background: #fff;
 }
